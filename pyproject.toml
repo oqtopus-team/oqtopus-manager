@@ -55,7 +55,7 @@ docs = [
   "mkdocs-material>=9.7.6",
   "mkdocstrings[python]>=1.0.4",
   "pymarkdownlnt>=0.9.37",
-  "pymdown-extensions>=10.21.3",
+  "pymdown-extensions>=10.21.3,<12",
 ]
 
 [build-system]

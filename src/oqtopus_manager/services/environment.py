@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-import datetime
+import datetime as dt
 import logging
 import pathlib
 import shutil
@@ -286,7 +286,7 @@ def _parse_lock_file(
     ts = float(parts[1]) if len(parts) > 1 else 0.0
     if time.time() - ts >= timeout:
         return None
-    locked_since = datetime.datetime.fromtimestamp(ts, tz=datetime.UTC).strftime(
+    locked_since = dt.datetime.fromtimestamp(ts, tz=dt.UTC).strftime(
         "%Y-%m-%d %H:%M:%S"
     )
     return token, locked_since, ts
@@ -382,7 +382,7 @@ def save_file(
         raise LockTokenMismatchError
     if file_path.exists():
         # Timestamped backup so every save is recoverable without external VCS
-        backup_ts = datetime.datetime.now(tz=datetime.UTC).strftime("%Y%m%d%H%M%S")
+        backup_ts = dt.datetime.now(tz=dt.UTC).strftime("%Y%m%d%H%M%S")
         backup_path = file_path.parent / f"{file_path.name}.{backup_ts}"
         shutil.copy2(file_path, backup_path)
         logger.debug("Backup created: %s", backup_path)

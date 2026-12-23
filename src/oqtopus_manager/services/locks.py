@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
-import datetime
+import datetime as dt
 import time
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 from dataclasses import dataclass
@@ -40,9 +40,9 @@ class LockInfo:
             The acquisition time formatted as ``YYYY-MM-DD HH:MM:SS``.
 
         """
-        return datetime.datetime.fromtimestamp(
-            self.acquired_at, tz=datetime.UTC
-        ).strftime("%Y-%m-%d %H:%M:%S")
+        return dt.datetime.fromtimestamp(self.acquired_at, tz=dt.UTC).strftime(
+            "%Y-%m-%d %H:%M:%S"
+        )
 
 
 class _NamedLock:
