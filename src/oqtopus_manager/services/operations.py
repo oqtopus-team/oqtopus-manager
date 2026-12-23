@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
-import datetime
+import datetime as dt
 import functools
 import itertools
 import logging
@@ -53,9 +53,7 @@ MAX_FINISHED_PER_ENVIRONMENT = 10
 def _format_ts(ts: float | None) -> str | None:
     if ts is None:
         return None
-    return datetime.datetime.fromtimestamp(ts, tz=datetime.UTC).strftime(
-        "%Y-%m-%d %H:%M:%S"
-    )
+    return dt.datetime.fromtimestamp(ts, tz=dt.UTC).strftime("%Y-%m-%d %H:%M:%S")
 
 
 @dataclass(frozen=True)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import pathlib
+import types
 from unittest.mock import AsyncMock
 
 import pytest
@@ -85,7 +86,8 @@ async def test_stream_command_early_close_cancels_reader_without_killing_process
     reader_tasks = {
         t
         for t in asyncio.all_tasks() - baseline
-        if (coro := t.get_coro()) is not None and "_reader" in coro.__qualname__
+        if isinstance(coro := t.get_coro(), types.CoroutineType)
+        and "_reader" in coro.__qualname__
     }
     assert len(reader_tasks) == 1
     reader_task = next(iter(reader_tasks))
